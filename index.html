@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KEN DATA HUB</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --blue: #1565C0;
+    --blue-light: #42A5F5;
+    --blue-glow: #1976D2;
+    --red: #D32F2F;
+    --red-light: #EF5350;
+    --yellow: #F9A825;
+    --yellow-light: #FFD54F;
+    --violet: #6A1B9A;
+    --violet-light: #AB47BC;
+    --white: #FFFFFF;
+    --bg: #F0F4FF;
+    --card-bg: #FFFFFF;
+    --text: #1a1a2e;
+    --text-muted: #555577;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── PAGE SYSTEM ─── */
+  .page { display: none; min-height: 100vh; animation: fadeIn 0.4s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ─── HEADER ─── */
+  .site-header {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--violet) 60%, var(--blue-light) 100%);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 4px 24px rgba(21,101,192,0.35);
+  }
+  .site-header .back-btn {
+    position: absolute;
+    left: 18px;
+    background: rgba(255,255,255,0.15);
+    border: 1.5px solid rgba(255,255,255,0.35);
+    color: #fff;
+    border-radius: 50px;
+    padding: 7px 18px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .site-header .back-btn:hover { background: rgba(255,255,255,0.28); }
+  .logo-wrap { text-align: center; }
+  .logo-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.3rem, 5vw, 2rem);
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 3px;
+    text-shadow:
+      0 0 10px rgba(255,255,255,0.8),
+      0 0 30px rgba(66,165,245,0.9),
+      0 0 60px rgba(66,165,245,0.5);
+    animation: logoPulse 3s ease-in-out infinite;
+  }
+  @keyframes logoPulse {
+    0%,100% { text-shadow: 0 0 10px rgba(255,255,255,0.8), 0 0 30px rgba(66,165,245,0.9), 0 0 60px rgba(66,165,245,0.5); }
+    50% { text-shadow: 0 0 20px rgba(255,255,255,1), 0 0 50px rgba(171,71,188,1), 0 0 90px rgba(171,71,188,0.6); }
+  }
+  .logo-sub {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 2px;
+    font-weight: 600;
+  }
+
+  /* ─── HERO SECTION ─── */
+  .hero {
+    text-align: center;
+    padding: 48px 24px 32px;
+    background: linear-gradient(180deg, #e8eeff 0%, var(--bg) 100%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--yellow), var(--yellow-light));
+    color: #7a4f00;
+    font-weight: 800;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 50px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 12px rgba(249,168,37,0.4);
+    animation: badgePop 0.6s cubic-bezier(.34,1.56,.64,1) both;
+    animation-delay: 0.2s;
+  }
+  @keyframes badgePop { from { opacity:0; transform:scale(0.7); } to { opacity:1; transform:scale(1); } }
+  .hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.6rem, 6vw, 2.8rem);
+    font-weight: 900;
+    color: var(--blue);
+    line-height: 1.2;
+    margin-bottom: 12px;
+    text-shadow: 0 0 30px rgba(21,101,192,0.2);
+  }
+  .hero h1 span { color: var(--violet); }
+  .hero p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 380px;
+    margin: 0 auto 36px;
+    line-height: 1.6;
+    font-weight: 600;
+  }
+
+  /* ─── HOME CARDS ─── */
+  .home-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+  .home-card {
+    border-radius: 20px;
+    padding: 28px 24px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), box-shadow 0.25s;
+    animation: cardSlide 0.5s ease both;
+    border: 2px solid transparent;
+  }
+  .home-card:nth-child(1) { animation-delay: 0.1s; }
+  .home-card:nth-child(2) { animation-delay: 0.2s; }
+  .home-card:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes cardSlide { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+  .home-card:hover { transform: translateY(-6px) scale(1.02); }
+  .home-card:active { transform: scale(0.97); }
+
+  .home-card.data {
+    background: linear-gradient(135deg, #1565C0 0%, #1976D2 50%, #42A5F5 100%);
+    box-shadow: 0 8px 32px rgba(21,101,192,0.4), 0 0 0 0 rgba(66,165,245,0.3);
+  }
+  .home-card.data:hover { box-shadow: 0 16px 48px rgba(21,101,192,0.5), 0 0 30px rgba(66,165,245,0.4); }
+  .home-card.prepaid {
+    background: linear-gradient(135deg, #D32F2F 0%, #E53935 50%, #EF9A9A 100%);
+    box-shadow: 0 8px 32px rgba(211,47,47,0.4);
+  }
+  .home-card.prepaid:hover { box-shadow: 0 16px 48px rgba(211,47,47,0.5), 0 0 30px rgba(239,154,154,0.4); }
+  .home-card.dstv {
+    background: linear-gradient(135deg, #6A1B9A 0%, #7B1FA2 50%, #AB47BC 100%);
+    box-shadow: 0 8px 32px rgba(106,27,154,0.4);
+  }
+  .home-card.dstv:hover { box-shadow: 0 16px 48px rgba(106,27,154,0.5), 0 0 30px rgba(171,71,188,0.4); }
+
+  .home-card .card-icon { font-size: 2.6rem; margin-bottom: 10px; display: block; }
+  .home-card .card-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .home-card .card-desc { font-size: 0.82rem; color: rgba(255,255,255,0.8); font-weight: 600; }
+  .home-card .card-arrow {
+    position: absolute; right: 22px; top: 50%; transform: translateY(-50%);
+    font-size: 1.5rem; color: rgba(255,255,255,0.6);
+    transition: transform 0.2s, color 0.2s;
+  }
+  .home-card:hover .card-arrow { transform: translateY(-50%) translateX(4px); color: #fff; }
+  .home-card::before {
+    content: '';
+    position: absolute; top: -50%; right: -30%;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    text-align: center;
+    padding: 36px 24px 20px;
+  }
+  .section-header h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+  .section-header p { color: var(--text-muted); font-size: 0.88rem; font-weight: 600; }
+
+  /* ─── NETWORK CARDS ─── */
+  .network-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+  .network-card {
+    border-radius: 18px;
+    padding: 28px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), box-shadow 0.25s;
+    animation: cardSlide 0.4s ease both;
+    position: relative;
+    overflow: hidden;
+    border: 2.5px solid transparent;
+  }
+  .network-card:hover { transform: translateY(-5px) scale(1.03); }
+  .network-card:active { transform: scale(0.96); }
+  .network-card.mtn {
+    background: linear-gradient(145deg, #FFF8E1, #FFFDE7);
+    border-color: var(--yellow);
+    box-shadow: 0 6px 24px rgba(249,168,37,0.25);
+  }
+  .network-card.mtn:hover { box-shadow: 0 12px 40px rgba(249,168,37,0.45), 0 0 20px rgba(249,168,37,0.2); }
+  .network-card.telecel {
+    background: linear-gradient(145deg, #FFEBEE, #FFF3F3);
+    border-color: var(--red);
+    box-shadow: 0 6px 24px rgba(211,47,47,0.2);
+  }
+  .network-card.telecel:hover { box-shadow: 0 12px 40px rgba(211,47,47,0.4), 0 0 20px rgba(211,47,47,0.2); }
+  .network-card.airtel {
+    background: linear-gradient(145deg, #E3F2FD, #EFF7FF);
+    border-color: var(--blue);
+    box-shadow: 0 6px 24px rgba(21,101,192,0.2);
+  }
+  .network-card.airtel:hover { box-shadow: 0 12px 40px rgba(21,101,192,0.4), 0 0 20px rgba(21,101,192,0.2); }
+
+  .network-logo { font-size: 2.4rem; margin-bottom: 8px; }
+  .network-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .network-card.mtn .network-name { color: #7a4f00; }
+  .network-card.telecel .network-name { color: var(--red); }
+  .network-card.airtel .network-name { color: var(--blue); }
+  .network-tagline { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
+
+  /* ─── BUNDLE GRID ─── */
+  .bundle-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+  .bundle-card {
+    border-radius: 16px;
+    padding: 20px 14px;
+    text-align: center;
+    cursor: pointer;
+    background: var(--card-bg);
+    border: 2px solid #e0e7ff;
+    transition: transform 0.22s cubic-bezier(.34,1.56,.64,1), box-shadow 0.22s, border-color 0.2s;
+    animation: cardSlide 0.4s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+  .bundle-card:hover {
+    transform: translateY(-4px) scale(1.03);
+    border-color: var(--blue-light);
+    box-shadow: 0 10px 32px rgba(21,101,192,0.2), 0 0 0 3px rgba(66,165,245,0.12);
+  }
+  .bundle-card:active { transform: scale(0.96); }
+  .bundle-size {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--blue);
+    line-height: 1;
+    text-shadow: 0 0 15px rgba(21,101,192,0.2);
+  }
+  .bundle-unit { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; letter-spacing: 1px; margin: 2px 0 8px; }
+  .bundle-price {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--violet);
+  }
+  .bundle-price span { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); }
+  .bundle-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--blue-light), var(--violet-light));
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .bundle-card:hover::after { opacity: 1; }
+
+  /* ─── PREPAID PAGE ─── */
+  .prepaid-wrap {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 20px 20px 60px;
+  }
+  .prepaid-info-card {
+    background: linear-gradient(135deg, #D32F2F, #EF5350);
+    border-radius: 20px;
+    padding: 28px 24px;
+    color: white;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 32px rgba(211,47,47,0.3);
+    text-align: center;
+  }
+  .prepaid-info-card .pi-icon { font-size: 3rem; margin-bottom: 10px; }
+  .prepaid-info-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem; margin-bottom: 6px;
+  }
+  .prepaid-info-card p { font-size: 0.85rem; opacity: 0.88; line-height: 1.5; }
+  .amount-input-wrap { margin-bottom: 20px; }
+  .amount-input-wrap label {
+    display: block; font-weight: 700; margin-bottom: 8px;
+    color: var(--text); font-size: 0.9rem;
+  }
+  .amount-input {
+    width: 100%; padding: 16px 18px;
+    border: 2.5px solid #d0d8f0;
+    border-radius: 14px;
+    font-size: 1.4rem;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    color: var(--red);
+    background: #fff;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .amount-input:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 4px rgba(211,47,47,0.1);
+  }
+  .amount-hint { font-size: 0.78rem; color: var(--text-muted); margin-top: 6px; font-weight: 600; }
+  .proceed-btn {
+    width: 100%; padding: 17px;
+    background: linear-gradient(135deg, var(--red), #C62828);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(211,47,47,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .proceed-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(211,47,47,0.5); }
+  .proceed-btn:active { transform: scale(0.97); }
+
+  /* ─── DSTV PAGE ─── */
+  .dstv-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+  .dstv-card {
+    border-radius: 16px;
+    padding: 20px 22px;
+    cursor: pointer;
+    background: var(--card-bg);
+    border: 2px solid #ede0f5;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: transform 0.22s cubic-bezier(.34,1.56,.64,1), box-shadow 0.22s, border-color 0.2s;
+    animation: cardSlide 0.4s ease both;
+  }
+  .dstv-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--violet-light);
+    box-shadow: 0 8px 28px rgba(106,27,154,0.18), 0 0 0 3px rgba(171,71,188,0.1);
+  }
+  .dstv-card:active { transform: scale(0.97); }
+  .dstv-badge {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0;
+  }
+  .dstv-info { flex: 1; }
+  .dstv-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem; font-weight: 700; color: var(--violet); margin-bottom: 3px;
+  }
+  .dstv-channels { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+  .dstv-price {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem; font-weight: 900; color: var(--blue);
+    white-space: nowrap;
+  }
+  .dstv-price small { font-size: 0.6rem; color: var(--text-muted); font-family: 'Nunito',sans-serif; font-weight: 600; display: block; text-align: right; }
+
+  /* ─── CHECKOUT PAGE ─── */
+  .checkout-wrap {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+  .checkout-summary {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--violet) 100%);
+    border-radius: 22px;
+    padding: 28px 24px;
+    color: white;
+    text-align: center;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 40px rgba(21,101,192,0.35);
+    position: relative;
+    overflow: hidden;
+  }
+  .checkout-summary::before {
+    content: ''; position: absolute;
+    top: -40px; right: -40px;
+    width: 150px; height: 150px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+  }
+  .checkout-summary::after {
+    content: ''; position: absolute;
+    bottom: -30px; left: -20px;
+    width: 100px; height: 100px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .checkout-icon { font-size: 2.8rem; margin-bottom: 8px; }
+  .checkout-label { font-size: 0.75rem; opacity: 0.75; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
+  .checkout-product {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem; font-weight: 900; margin-bottom: 10px;
+  }
+  .checkout-amount {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.4rem; font-weight: 900;
+    text-shadow: 0 0 20px rgba(255,255,255,0.5);
+  }
+  .checkout-amount small { font-size: 1rem; opacity: 0.8; }
+
+  .payment-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 22px 20px;
+    margin-bottom: 16px;
+    border: 2px solid #e8ecff;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  }
+  .payment-card-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1.5px dashed #e0e7ff;
+  }
+  .payment-card-header .step-num {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--violet));
+    color: white; font-size: 0.8rem; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .payment-card-header h4 { font-size: 0.95rem; font-weight: 800; color: var(--text); }
+
+  .momo-detail {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f8;
+  }
+  .momo-detail:last-child { border-bottom: none; }
+  .momo-detail .md-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+  .momo-detail .md-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem; font-weight: 700; color: var(--blue);
+  }
+  .momo-detail .md-value.amount { color: var(--red); font-size: 1rem; }
+  .momo-detail .md-value.name { font-family: 'Nunito',sans-serif; font-size: 0.88rem; color: var(--violet); font-weight: 800; }
+
+  .copy-btn {
+    background: none; border: 1.5px solid var(--blue-light);
+    color: var(--blue); border-radius: 8px; padding: 3px 10px;
+    font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    transition: background 0.15s;
+  }
+  .copy-btn:hover { background: var(--blue); color: white; }
+
+  .screenshot-note {
+    background: linear-gradient(135deg, #FFF8E1, #FFFDE7);
+    border: 2px solid var(--yellow);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin: 6px 0 16px;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .screenshot-note .sn-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .screenshot-note p { font-size: 0.82rem; color: #5a3e00; font-weight: 700; line-height: 1.5; }
+
+  .whatsapp-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    box-shadow: 0 8px 28px rgba(37,211,102,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+  }
+  .whatsapp-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(37,211,102,0.5); }
+  .whatsapp-btn:active { transform: scale(0.97); }
+  .whatsapp-icon { font-size: 1.4rem; }
+
+  /* ─── FOOTER ─── */
+  .site-footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    border-top: 1px solid #e0e7ff;
+    background: #fff;
+  }
+  .site-footer span { color: var(--blue); font-weight: 800; }
+
+  /* ─── FLOATING GLOW BG ─── */
+  .bg-orbs {
+    position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
+  }
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); opacity: 0.08;
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+  .orb1 { width: 300px; height: 300px; background: var(--blue); top: -100px; right: -100px; animation-delay: 0s; }
+  .orb2 { width: 200px; height: 200px; background: var(--violet); bottom: 100px; left: -80px; animation-delay: 3s; }
+  .orb3 { width: 150px; height: 150px; background: var(--yellow); top: 40%; right: -50px; animation-delay: 5s; }
+  @keyframes orbFloat {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.08); }
+  }
+
+  /* ─── PAGE WRAPPER ABOVE BG ─── */
+  .page-content { position: relative; z-index: 1; }
+
+  @media (max-width: 360px) {
+    .bundle-grid, .network-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  PAGE: HOME                               -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <div class="page-content">
+    <header class="site-header">
+      <div class="logo-wrap">
+        <div class="logo-title">KEN DATA HUB</div>
+        <div class="logo-sub">Your #1 Digital Services Store</div>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div class="hero-badge">⚡ Fast & Affordable</div>
+      <h1>Top Up.<br/><span>Stay Connected.</span></h1>
+      <p>Get data bundles, electricity tokens & DStv subscriptions at the best prices in Ghana.</p>
+    </div>
+
+    <div class="home-cards">
+      <div class="home-card data" onclick="showPage('page-data')">
+        <span class="card-icon">📶</span>
+        <div class="card-title">Data Bundle</div>
+        <div class="card-desc">MTN · Telecel · AirtelTigo</div>
+        <span class="card-arrow">›</span>
+      </div>
+      <div class="home-card prepaid" onclick="showPage('page-prepaid')">
+        <span class="card-icon">⚡</span>
+        <div class="card-title">Prepaid Electric</div>
+        <div class="card-desc">Any amount · Instant token</div>
+        <span class="card-arrow">›</span>
+      </div>
+      <div class="home-card dstv" onclick="showPage('page-dstv')">
+        <span class="card-icon">📺</span>
+        <div class="card-title">DStv Subscription</div>
+        <div class="card-desc">All packages available</div>
+        <span class="card-arrow">›</span>
+      </div>
+    </div>
+
+    <footer class="site-footer">© 2025 <span>KEN DATA HUB</span> · All rights reserved</footer>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  PAGE: DATA BUNDLE (Pick Network)         -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-data">
+  <div class="page-content">
+    <header class="site-header">
+      <button class="back-btn" onclick="showPage('page-home')">‹ Back</button>
+      <div class="logo-wrap">
+        <div class="logo-title">KEN DATA HUB</div>
+        <div class="logo-sub">Data Bundles</div>
+      </div>
+    </header>
+
+    <div class="section-header">
+      <h2>📶 Choose Network</h2>
+      <p>Select your mobile network to view available bundles</p>
+    </div>
+
+    <div class="network-grid">
+      <div class="network-card mtn" onclick="showBundles('MTN','📶','#F9A825','mtn')">
+        <div class="network-logo">📱</div>
+        <div class="network-name">MTN</div>
+        <div class="network-tagline">Mobile Telecom</div>
+      </div>
+      <div class="network-card telecel" onclick="showBundles('Telecel','📡','#D32F2F','telecel')">
+        <div class="network-logo">📡</div>
+        <div class="network-name">TELECEL</div>
+        <div class="network-tagline">Formerly Vodafone</div>
+      </div>
+      <div class="network-card airtel" onclick="showBundles('AirtelTigo','🔵','#1565C0','airtel')" style="grid-column: span 2;">
+        <div class="network-logo">🌐</div>
+        <div class="network-name">AIRTELTIGO</div>
+        <div class="network-tagline">AT Mobile Data</div>
+      </div>
+    </div>
+
+    <footer class="site-footer">© 2025 <span>KEN DATA HUB</span> · All rights reserved</footer>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  PAGE: BUNDLES (Dynamic)                  -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-bundles">
+  <div class="page-content">
+    <header class="site-header">
+      <button class="back-btn" onclick="showPage('page-data')">‹ Back</button>
+      <div class="logo-wrap">
+        <div class="logo-title" id="bundles-network-title">MTN Bundles</div>
+        <div class="logo-sub">Select a bundle size</div>
+      </div>
+    </header>
+
+    <div class="section-header">
+      <h2 id="bundles-heading">📶 MTN Data Bundles</h2>
+      <p>GH₵5.40 per GB · All bundles are 30-day validity</p>
+    </div>
+
+    <div class="bundle-grid" id="bundle-grid"></div>
+
+    <footer class="site-footer">© 2025 <span>KEN DATA HUB</span> · All rights reserved</footer>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  PAGE: PREPAID ELECTRICITY                -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-prepaid">
+  <div class="page-content">
+    <header class="site-header">
+      <button class="back-btn" onclick="showPage('page-home')">‹ Back</button>
+      <div class="logo-wrap">
+        <div class="logo-title">KEN DATA HUB</div>
+        <div class="logo-sub">Prepaid Electricity</div>
+      </div>
+    </header>
+
+    <div class="section-header">
+      <h2>⚡ Electricity Tokens</h2>
+      <p>Enter your desired amount to get started</p>
+    </div>
+
+    <div class="prepaid-wrap">
+      <div class="prepaid-info-card">
+        <div class="pi-icon">⚡</div>
+        <h3>Any Amount</h3>
+        <p>Pay any amount and receive your electricity token quickly. We process your request manually after confirming your MoMo payment.</p>
+      </div>
+
+      <div class="amount-input-wrap">
+        <label>Enter Amount (GH₵)</label>
+        <input class="amount-input" type="number" id="prepaid-amount" placeholder="e.g. 50" min="1" />
+        <div class="amount-hint">Minimum amount: GH₵1.00</div>
+      </div>
+
+      <button class="proceed-btn" onclick="proceedPrepaid()">
+        ⚡ PROCEED TO PAYMENT
+      </button>
+    </div>
+
+    <footer class="site-footer">© 2025 <span>KEN DATA HUB</span> · All rights reserved</footer>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  PAGE: DSTV                               -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-dstv">
+  <div class="page-content">
+    <header class="site-header">
+      <button class="back-btn" onclick="showPage('page-home')">‹ Back</button>
+      <div class="logo-wrap">
+        <div class="logo-title">KEN DATA HUB</div>
+        <div class="logo-sub">DStv Subscriptions</div>
+      </div>
+    </header>
+
+    <div class="section-header">
+      <h2>📺 DStv Packages</h2>
+      <p>Choose your preferred DStv subscription package</p>
+    </div>
+
+    <div class="dstv-grid">
+      <div class="dstv-card" style="animation-delay:0.05s" onclick="selectDstv('DStv Padi','📺',15.00,'Basic entertainment channels')">
+        <div class="dstv-badge" style="background:#FFF8E1;">📺</div>
+        <div class="dstv-info">
+          <div class="dstv-name">PADI</div>
+          <div class="dstv-channels">Basic channels · 45+ channels</div>
+        </div>
+        <div class="dstv-price">GH₵15<small>/month</small></div>
+      </div>
+      <div class="dstv-card" style="animation-delay:0.1s" onclick="selectDstv('DStv Yethu','🎬',30.00,'Youth & entertainment channels')">
+        <div class="dstv-badge" style="background:#E8F5E9;">🎬</div>
+        <div class="dstv-info">
+          <div class="dstv-name">YETHU</div>
+          <div class="dstv-channels">Youth focused · 65+ channels</div>
+        </div>
+        <div class="dstv-price">GH₵30<small>/month</small></div>
+      </div>
+      <div class="dstv-card" style="animation-delay:0.15s" onclick="selectDstv('DStv Access','📡',50.00,'Great value family package')">
+        <div class="dstv-badge" style="background:#E3F2FD;">📡</div>
+        <div class="dstv-info">
+          <div class="dstv-name">ACCESS</div>
+          <div class="dstv-channels">Family package · 90+ channels</div>
+        </div>
+        <div class="dstv-price">GH₵50<small>/month</small></div>
+      </div>
+      <div class="dstv-card" style="animation-delay:0.2s" onclick="selectDstv('DStv Compact','🌟',100.00,'Popular mid-tier package')">
+        <div class="dstv-badge" style="background:#EDE7F6;">🌟</div>
+        <div class="dstv-info">
+          <div class="dstv-name">COMPACT</div>
+          <div class="dstv-channels">Popular choice · 130+ channels</div>
+        </div>
+        <div class="dstv-price">GH₵100<small>/month</small></div>
+      </div>
+      <div class="dstv-card" style="animation-delay:0.25s" onclick="selectDstv('DStv Compact Plus','💎',160.00,'More sport & entertainment')">
+        <div class="dstv-badge" style="background:#FFF3E0;">💎</div>
+        <div class="dstv-info">
+          <div class="dstv-name">COMPACT PLUS</div>
+          <div class="dstv-channels">More sport · 150+ channels</div>
+        </div>
+        <div class="dstv-price">GH₵160<small>/month</small></div>
+      </div>
+      <div class="dstv-card" style="animation-delay:0.3s" onclick="selectDstv('DStv Premium','👑',250.00,'All channels including SuperSport')">
+        <div class="dstv-badge" style="background:#FCE4EC;">👑</div>
+        <div class="dstv-info">
+          <div class="dstv-name">PREMIUM</div>
+          <div class="dstv-channels">All channels · SuperSport HD</div>
+        </div>
+        <div class="dstv-price">GH₵250<small>/month</small></div>
+      </div>
+    </div>
+
+    <footer class="site-footer">© 2025 <span>KEN DATA HUB</span> · All rights reserved</footer>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!--  PAGE: CHECKOUT                           -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-checkout">
+  <div class="page-content">
+    <header class="site-header">
+      <button class="back-btn" id="checkout-back-btn" onclick="checkoutBack()">‹ Back</button>
+      <div class="logo-wrap">
+        <div class="logo-title">KEN DATA HUB</div>
+        <div class="logo-sub">Complete Payment</div>
+      </div>
+    </header>
+
+    <div class="checkout-wrap">
+
+      <!-- Summary card -->
+      <div class="checkout-summary">
+        <div class="checkout-icon" id="co-icon">📶</div>
+        <div class="checkout-label">You Selected</div>
+        <div class="checkout-product" id="co-product">MTN 2GB</div>
+        <div class="checkout-amount">GH₵<span id="co-amount">10.80</span></div>
+      </div>
+
+      <!-- Step 1: MoMo -->
+      <div class="payment-card">
+        <div class="payment-card-header">
+          <div class="step-num">1</div>
+          <h4>Send MoMo Payment</h4>
+        </div>
+        <div class="momo-detail">
+          <span class="md-label">Send To (Number)</span>
+          <span class="md-value">0595343771
+            <button class="copy-btn" onclick="copyText('0595343771')">Copy</button>
+          </span>
+        </div>
+        <div class="momo-detail">
+          <span class="md-label">Account Name</span>
+          <span class="md-value name">KEN DATA HUB</span>
+        </div>
+        <div class="momo-detail">
+          <span class="md-label">Amount to Send</span>
+          <span class="md-value amount">GH₵<span class="co-amount-inline" id="co-amount2">10.80</span></span>
+        </div>
+        <div class="momo-detail">
+          <span class="md-label">Reference / Note</span>
+          <span class="md-value" id="co-reference" style="font-size:0.78rem">MTN 2GB</span>
+        </div>
+      </div>
+
+      <!-- Step 2: Screenshot -->
+      <div class="payment-card">
+        <div class="payment-card-header">
+          <div class="step-num">2</div>
+          <h4>Take a Screenshot</h4>
+        </div>
+        <div class="screenshot-note">
+          <span class="sn-icon">📸</span>
+          <p>After sending the MoMo payment, take a <strong>screenshot</strong> of the confirmation message on your phone.</p>
+        </div>
+      </div>
+
+      <!-- Step 3: WhatsApp -->
+      <div class="payment-card">
+        <div class="payment-card-header">
+          <div class="step-num">3</div>
+          <h4>Send Screenshot on WhatsApp</h4>
+        </div>
+        <div class="screenshot-note" style="margin-bottom:18px;">
+          <span class="sn-icon">💬</span>
+          <p>Tap the button below to open WhatsApp. A message is already typed for you — just <strong>attach your screenshot</strong> and hit send!</p>
+        </div>
+        <a class="whatsapp-btn" id="whatsapp-link" href="#" target="_blank">
+          <span class="whatsapp-icon">💬</span>
+          SEND SCREENSHOT ON WHATSAPP
+        </a>
+      </div>
+
+      <div style="text-align:center; margin-top:8px; font-size:0.78rem; color:var(--text-muted); font-weight:600;">
+        ⏱ Orders are processed within <strong>5–15 minutes</strong> after payment confirmation
+      </div>
+
+    </div>
+
+    <footer class="site-footer">© 2025 <span>KEN DATA HUB</span> · All rights reserved</footer>
+  </div>
+</div>
+
+
+<script>
+  // ─── STATE ───────────────────────────────
+  let currentNetwork = 'MTN';
+  let checkoutBackPage = 'page-bundles';
+
+  const PRICE_PER_GB = 5.40;
+  const BUNDLE_SIZES = [1, 2, 3, 5, 10, 15, 20, 30, 50];
+  const WHATSAPP_NUMBER = '233594656642';
+
+  // ─── PAGE NAVIGATION ─────────────────────
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0,0);
+  }
+
+  // ─── BUNDLES ─────────────────────────────
+  function showBundles(network, icon, color, cls) {
+    currentNetwork = network;
+    document.getElementById('bundles-network-title').textContent = network + ' Bundles';
+    document.getElementById('bundles-heading').textContent = icon + ' ' + network + ' Data Bundles';
+
+    const grid = document.getElementById('bundle-grid');
+    grid.innerHTML = '';
+
+    BUNDLE_SIZES.forEach((gb, i) => {
+      const price = (gb * PRICE_PER_GB).toFixed(2);
+      const card = document.createElement('div');
+      card.className = 'bundle-card';
+      card.style.animationDelay = (i * 0.05) + 's';
+      card.innerHTML = `
+        <div class="bundle-size">${gb}</div>
+        <div class="bundle-unit">GB</div>
+        <div class="bundle-price">GH₵${price}</div>
+      `;
+      card.onclick = () => selectBundle(network, gb, price, icon);
+      grid.appendChild(card);
+    });
+
+    showPage('page-bundles');
+  }
+
+  function selectBundle(network, gb, price, icon) {
+    checkoutBackPage = 'page-bundles';
+    const product = `${network} ${gb}GB`;
+    const msg = `Hello KEN DATA HUB 👋, I just paid GH₵${price} for *${product}*. Please find my MoMo payment screenshot attached. Thank you!`;
+    setCheckout(icon || '📶', product, price, product, msg);
+    showPage('page-checkout');
+  }
+
+  // ─── PREPAID ─────────────────────────────
+  function proceedPrepaid() {
+    const val = parseFloat(document.getElementById('prepaid-amount').value);
+    if (!val || val < 1) {
+      alert('Please enter a valid amount (minimum GH₵1)');
+      return;
+    }
+    const price = val.toFixed(2);
+    checkoutBackPage = 'page-prepaid';
+    const msg = `Hello KEN DATA HUB 👋, I just paid GH₵${price} for *Prepaid Electricity*. Please find my MoMo payment screenshot attached. Thank you!`;
+    setCheckout('⚡', 'Prepaid Electricity', price, `Electricity – GH₵${price}`, msg);
+    showPage('page-checkout');
+  }
+
+  // ─── DSTV ─────────────────────────────────
+  function selectDstv(pkg, icon, price, desc) {
+    checkoutBackPage = 'page-dstv';
+    const priceStr = price.toFixed(2);
+    const msg = `Hello KEN DATA HUB 👋, I just paid GH₵${priceStr} for *${pkg}*. Please find my MoMo payment screenshot attached. Thank you!`;
+    setCheckout(icon, pkg, priceStr, pkg, msg);
+    showPage('page-checkout');
+  }
+
+  // ─── CHECKOUT SETUP ──────────────────────
+  function setCheckout(icon, product, amount, reference, whatsappMsg) {
+    document.getElementById('co-icon').textContent = icon;
+    document.getElementById('co-product').textContent = product;
+    document.getElementById('co-amount').textContent = amount;
+    document.getElementById('co-amount2').textContent = amount;
+    document.getElementById('co-reference').textContent = reference;
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMsg)}`;
+    document.getElementById('whatsapp-link').href = waUrl;
+  }
+
+  function checkoutBack() {
+    showPage(checkoutBackPage);
+  }
+
+  // ─── COPY ─────────────────────────────────
+  function copyText(text) {
+    navigator.clipboard.writeText(text).then(() => {
+      const btns = document.querySelectorAll('.copy-btn');
+      btns.forEach(b => { if (b.onclick?.toString().includes(text) || true) {
+        // simple feedback
+      }});
+      alert('Copied: ' + text);
+    }).catch(() => {
+      // fallback
+      const el = document.createElement('textarea');
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      alert('Copied: ' + text);
+    });
+  }
+</script>
+</body>
+</html>
